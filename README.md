@@ -6,7 +6,7 @@ A small frontend prototype for discovering blood donation camps and exploring a 
 
 Camp details can be scattered across announcements, making it difficult to compare locations, dates and organisers. This project brings those details into a searchable card layout with a registration modal.
 
-**Current stage:** static prototype with known JavaScript issues. The included camp records are hardcoded examples, not a verified live directory. Registration does not submit to an organiser or save to a backend.
+**Current stage:** static demonstration with a working local registration preview. The included camp records are hardcoded examples, not a verified live directory. Registration does not submit to an organiser or save to a backend.
 
 ## Implemented interface and intended flow
 
@@ -15,7 +15,7 @@ Camp details can be scattered across announcements, making it difficult to compa
 - A registration modal with name, email and phone inputs.
 - Empty-results messaging and a local confirmation interface.
 
-The current startup bug prevents the complete flow from running correctly; see the implementation notes below.
+All records are examples. The preview identifies the selected camp, validates named inputs and displays personal text safely. No registration is sent or saved.
 
 ## Tech stack
 
@@ -38,23 +38,25 @@ Open `index.html` in a browser. Use the browser console when inspecting the know
 | [style.css](style.css) | Layout, cards and modal styles |
 | [script.js](script.js) | Sample data, filtering and registration interaction |
 
-## Implementation notes
+## Browser verification
 
-Code review identifies three issues to resolve before demonstrating the registration journey:
+The interface runs without dependencies. To run the development-only browser checks with Node.js 24:
 
-1. `modal` is declared with `const` and later reassigned, which stops initialization.
-2. Card buttons use inline `onclick="openModal()"`, but `openModal` is scoped inside the DOM-ready callback.
-3. The submit handler looks up inputs by name, while the generated inputs have no corresponding `name` attributes.
+    npm ci
+    npx playwright install chromium
+    npm test
 
-These are documented findings, not fixes included in this documentation update.
+Tests cover startup, search by pincode, empty results, the selected camp, safe handling of user-entered text, Escape/close behavior, form reset, restored focus and mobile width. GitHub Actions runs these checks on pull requests.
+
+## Interaction behavior
+
+The registration preview uses a native modal dialog with labeled fields and keyboard handling. Closing it clears the form. Confirmation text explicitly states that nothing was submitted. Example contact numbers and dates must not be treated as verified live camp information.
 
 ## Engineering focus
 
-The project explores data-driven DOM rendering, filtering and modal forms. Completing it involves making event handlers and form fields agree, then verifying the full journey from search to confirmation.
+The project explores data-driven DOM rendering, filtering and modal forms. The repaired flow connects card buttons to a selected camp, named form fields and a safe local preview. A real registration service remains a separate future feature.
 
 ## Next improvements
 
-- Fix initialization, bind button events directly and name form inputs.
-- Add keyboard focus handling and accessible modal controls.
 - Connect registration to a backend with validation and consent handling.
 - Replace example records with organiser-maintained camp information.
