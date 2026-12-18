@@ -11,7 +11,7 @@ Camp details can be scattered across announcements, making it difficult to compa
 ## Implemented interface and intended flow
 
 - A dataset of six sample camps with venue, date, time and organiser information.
-- Card rendering and case-insensitive filtering by camp name, location or organiser.
+- Card rendering and case-insensitive filtering by camp name, location, organiser or pincode.
 - A registration modal with name, email and phone inputs.
 - Empty-results messaging and a local confirmation interface.
 
@@ -28,7 +28,7 @@ git clone https://github.com/Uday-deshmukh1/Blood-Donation-Camp.git
 cd Blood-Donation-Camp
 ```
 
-Open `index.html` in a browser. Use the browser console when inspecting the known issues.
+Open `index.html` in a browser. Search for a sample camp and choose **Preview registration** to try the local form.
 
 ## Repository guide
 
